@@ -340,11 +340,8 @@
     ];
 
     const manillas = [
-      { foto: "manilla1.jpg", nombre: "Manilla 1", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla2.jpg", nombre: "Manilla 2", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla3.jpg", nombre: "Manilla 3", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla4.jpg", nombre: "Manilla 4", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla5.jpg", nombre: "Manilla 5", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." }
+      { foto: "manilla1.jpg", nombre: "Manilla Tejida NATO 20 mm", desc: "Estilo deportivo en tela resistente con refuerzo de piel en ojales y hebilla negra. Disponible en verde militar, azul marino y gris." },
+      { foto: "manilla2.jpg", nombre: "Manilla Híbrida Nylon y Piel 20 mm", desc: "Combinación de tejido trenzado y piel acolchada para mayor comodidad y durabilidad. Disponible en negro, gris y verde olivo." }
     ];
 
     function crearTarjeta(item, esReloj) {
@@ -371,7 +368,7 @@
       aviso.className = "aviso-vacio";
       aviso.innerHTML = esReloj
         ? "Muy pronto estaremos mostrando más relojes. Escríbenos por WhatsApp para ver el catálogo completo."
-        : "Escríbenos por WhatsApp para ver las manillas y correas disponibles.";
+        : "Escríbenos por WhatsApp para ver más manillas y correas disponibles.";
       contenedor.parentNode.insertBefore(aviso, contenedor.nextSibling);
 
       lista.forEach(item => {
