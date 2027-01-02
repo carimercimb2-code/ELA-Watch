@@ -92,17 +92,13 @@
       width: 100%;
       height: 190px;
       background: #eee9df;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #8a7a62;
-      font-size: 14px;
       overflow: hidden;
     }
     .foto img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
     .tarjeta-info {
       padding: 14px;
@@ -133,6 +129,16 @@
       border-radius: 8px;
     }
     .btn-wa:hover { background-color: #1ebe57; }
+
+    .aviso-vacio {
+      background: #ffffff;
+      border: 1px dashed #d8c7a8;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      font-size: 14.5px;
+      color: #555;
+    }
 
     .tabla-caja {
       background: #ffffff;
@@ -228,82 +234,12 @@
 
     <section id="relojes">
       <h2>Relojes</h2>
-      <div class="grid">
-
-        <div class="tarjeta">
-          <div class="foto">
-            <img src="reloj1.jpg" alt="Reloj 1" onerror="this.style.display='none'; this.parentNode.innerText='📷 Foto: reloj1.jpg'">
-          </div>
-          <div class="tarjeta-info">
-            <h3>Reloj Clásico de Acero</h3>
-            <p>Movimiento de cuarzo, correa metálica, resistente al agua. Ideal para uso diario.</p>
-            <a class="btn-wa" target="_blank" href="https://wa.me/5351628987?text=Hola%20ELA%20Watch,%20quiero%20informaci%C3%B3n%20sobre%20el%20Reloj%20Cl%C3%A1sico%20de%20Acero">Preguntar por WhatsApp</a>
-          </div>
-        </div>
-
-        <div class="tarjeta">
-          <div class="foto">
-            <img src="reloj2.jpg" alt="Reloj 2" onerror="this.style.display='none'; this.parentNode.innerText='📷 Foto: reloj2.jpg'">
-          </div>
-          <div class="tarjeta-info">
-            <h3>Reloj Deportivo</h3>
-            <p>Diseño moderno, esfera oscura, correa de caucho o piel. Consulta colores disponibles.</p>
-            <a class="btn-wa" target="_blank" href="https://wa.me/5351628987?text=Hola%20ELA%20Watch,%20quiero%20informaci%C3%B3n%20sobre%20el%20Reloj%20Deportivo">Preguntar por WhatsApp</a>
-          </div>
-        </div>
-
-        <div class="tarjeta">
-          <div class="foto">
-            <img src="reloj3.jpg" alt="Reloj 3" onerror="this.style.display='none'; this.parentNode.innerText='📷 Foto: reloj3.jpg'">
-          </div>
-          <div class="tarjeta-info">
-            <h3>Reloj Elegante Dama/Caballero</h3>
-            <p>Línea fina y elegante, perfecto para ocasiones especiales. Pregunta por modelos disponibles.</p>
-            <a class="btn-wa" target="_blank" href="https://wa.me/5351628987?text=Hola%20ELA%20Watch,%20quiero%20informaci%C3%B3n%20sobre%20el%20Reloj%20Elegante">Preguntar por WhatsApp</a>
-          </div>
-        </div>
-
-      </div>
+      <div id="lista-relojes" class="grid"></div>
     </section>
 
     <section id="manillas">
       <h2>Manillas y Correas</h2>
-      <div class="grid">
-
-        <div class="tarjeta">
-          <div class="foto">
-            <img src="manilla1.jpg" alt="Manilla de piel" onerror="this.style.display='none'; this.parentNode.innerText='📷 Foto: manilla1.jpg'">
-          </div>
-          <div class="tarjeta-info">
-            <h3>Manillas de Piel</h3>
-            <p>En colores negro, marrón y camel. Varios anchos disponibles (18 mm, 20 mm, 22 mm).</p>
-            <a class="btn-wa" target="_blank" href="https://wa.me/5351628987?text=Hola%20ELA%20Watch,%20quiero%20ver%20manillas%20de%20piel">Consultar disponibilidad</a>
-          </div>
-        </div>
-
-        <div class="tarjeta">
-          <div class="foto">
-            <img src="manilla2.jpg" alt="Manilla metálica" onerror="this.style.display='none'; this.parentNode.innerText='📷 Foto: manilla2.jpg'">
-          </div>
-          <div class="tarjeta-info">
-            <h3>Manillas Metálicas</h3>
-            <p>Acero inoxidable plateado, dorado y combinado. Ajuste de eslabones incluido.</p>
-            <a class="btn-wa" target="_blank" href="https://wa.me/5351628987?text=Hola%20ELA%20Watch,%20quiero%20ver%20manillas%20met%C3%A1licas">Consultar disponibilidad</a>
-          </div>
-        </div>
-
-        <div class="tarjeta">
-          <div class="foto">
-            <img src="manilla3.jpg" alt="Manilla NATO o caucho" onerror="this.style.display='none'; this.parentNode.innerText='📷 Foto: manilla3.jpg'">
-          </div>
-          <div class="tarjeta-info">
-            <h3>Manillas NATO y Caucho</h3>
-            <p>Resistentes al agua, cómodas y deportivas. Ideales para relojes de buceo o diarios.</p>
-            <a class="btn-wa" target="_blank" href="https://wa.me/5351628987?text=Hola%20ELA%20Watch,%20quiero%20ver%20manillas%20NATO%20o%20de%20caucho">Consultar disponibilidad</a>
-          </div>
-        </div>
-
-      </div>
+      <div id="lista-manillas" class="grid"></div>
     </section>
 
     <section id="baterias">
@@ -386,6 +322,90 @@
   <footer>
     © ELA Watch — Relojería y Accesorios
   </footer>
+
+  <script>
+    const WHATSAPP = "5351628987";
+
+    // Puedes cambiar los nombres y descripciones aquí mismo cuando quieras
+    const relojes = [
+      { foto: "reloj1.jpg", nombre: "Reloj 1", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj2.jpg", nombre: "Reloj 2", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj3.jpg", nombre: "Reloj 3", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj4.jpg", nombre: "Reloj 4", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj5.jpg", nombre: "Reloj 5", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj6.jpg", nombre: "Reloj 6", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj7.jpg", nombre: "Reloj 7", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj8.jpg", nombre: "Reloj 8", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj9.jpg", nombre: "Reloj 9", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj10.jpg", nombre: "Reloj 10", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj11.jpg", nombre: "Reloj 11", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj12.jpg", nombre: "Reloj 12", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj13.jpg", nombre: "Reloj 13", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj14.jpg", nombre: "Reloj 14", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
+      { foto: "reloj15.jpg", nombre: "Reloj 15", desc: "Consulta disponibilidad, colores y precio por WhatsApp." }
+    ];
+
+    const manillas = [
+      { foto: "manilla1.jpg", nombre: "Manilla 1", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla2.jpg", nombre: "Manilla 2", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla3.jpg", nombre: "Manilla 3", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla4.jpg", nombre: "Manilla 4", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla5.jpg", nombre: "Manilla 5", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla6.jpg", nombre: "Manilla 6", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla7.jpg", nombre: "Manilla 7", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla8.jpg", nombre: "Manilla 8", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla9.jpg", nombre: "Manilla 9", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla10.jpg", nombre: "Manilla 10", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla11.jpg", nombre: "Manilla 11", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla12.jpg", nombre: "Manilla 12", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla13.jpg", nombre: "Manilla 13", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla14.jpg", nombre: "Manilla 14", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
+      { foto: "manilla15.jpg", nombre: "Manilla 15", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." }
+    ];
+
+    function crearTarjeta(item, esReloj) {
+      const textoWa = encodeURIComponent("Hola ELA Watch, quiero información sobre " + item.nombre);
+      return `
+        <div class="tarjeta">
+          <div class="foto">
+            <img src="${item.foto}" alt="${item.nombre}">
+          </div>
+          <div class="tarjeta-info">
+            <h3>${item.nombre}</h3>
+            <p>${item.desc}</p>
+            <a class="btn-wa" target="_blank" href="https://wa.me/${WHATSAPP}?text=${textoWa}">
+              ${esReloj ? "Preguntar por WhatsApp" : "Consultar disponibilidad"}
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function cargarSeccion(lista, contenedorId, esReloj) {
+      const contenedor = document.getElementById(contenedorId);
+      let mostrados = 0;
+
+      lista.forEach(item => {
+        const imgPrueba = new Image();
+        imgPrueba.onload = () => {
+          contenedor.insertAdjacentHTML("beforeend", crearTarjeta(item, esReloj));
+          mostrados++;
+          if (aviso) aviso.style.display = "none";
+        };
+        imgPrueba.src = item.foto;
+      });
+
+      const aviso = document.createElement("div");
+      aviso.className = "aviso-vacio";
+      aviso.innerHTML = esReloj
+        ? "Muy pronto estaremos mostrando más relojes. Escríbenos por WhatsApp para ver el catálogo completo."
+        : "Escríbenos por WhatsApp para ver las manillas y correas disponibles.";
+      contenedor.parentNode.insertBefore(aviso, contenedor.nextSibling);
+    }
+
+    cargarSeccion(relojes, "lista-relojes", true);
+    cargarSeccion(manillas, "lista-manillas", false);
+  </script>
 
 </body>
 </html>
