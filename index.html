@@ -90,14 +90,18 @@
     }
     .foto {
       width: 100%;
-      height: 190px;
-      background: #eee9df;
+      height: 220px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
       overflow: hidden;
     }
     .foto img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
       display: block;
     }
     .tarjeta-info {
@@ -138,6 +142,7 @@
       text-align: center;
       font-size: 14.5px;
       color: #555;
+      margin-top: 12px;
     }
 
     .tabla-caja {
@@ -326,23 +331,12 @@
   <script>
     const WHATSAPP = "5351628987";
 
-    // Puedes cambiar los nombres y descripciones aquí mismo cuando quieras
     const relojes = [
-      { foto: "reloj1.jpg", nombre: "Reloj 1", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj2.jpg", nombre: "Reloj 2", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj3.jpg", nombre: "Reloj 3", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj4.jpg", nombre: "Reloj 4", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj5.jpg", nombre: "Reloj 5", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj6.jpg", nombre: "Reloj 6", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj7.jpg", nombre: "Reloj 7", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj8.jpg", nombre: "Reloj 8", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj9.jpg", nombre: "Reloj 9", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj10.jpg", nombre: "Reloj 10", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj11.jpg", nombre: "Reloj 11", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj12.jpg", nombre: "Reloj 12", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj13.jpg", nombre: "Reloj 13", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj14.jpg", nombre: "Reloj 14", desc: "Consulta disponibilidad, colores y precio por WhatsApp." },
-      { foto: "reloj15.jpg", nombre: "Reloj 15", desc: "Consulta disponibilidad, colores y precio por WhatsApp." }
+      { foto: "reloj1.jpg", nombre: "Casio WS-1300H-1AV", desc: "Gráfico de mareas y fases lunares, resistencia al agua 100m (WR100M), luz LED Illuminator y batería de hasta 10 años." },
+      { foto: "reloj2.jpg", nombre: "Casio G-Shock GA-2200SKL-4A", desc: "Análogo-digital con protección Carbon Core Guard, resistente a impactos y sumergible a 200m (20 Bar). Luz LED, cronómetro, temporizador y alarmas." },
+      { foto: "reloj3.jpg", nombre: "G-Shock GA-100CM-4A", desc: "Estilo militar en camuflaje rojo y granate. Analógico-digital resistente a impactos y agua 200m, cronómetro de 1/1000 s y hora mundial." },
+      { foto: "reloj4.jpg", nombre: "Casio G-Shock GA-900-4A", desc: "Bisel de 10 lados con tornillos de aspecto técnico. Analógico-digital resistente a impactos y 200m (20 BAR), luz LED, cronómetro y batería de ~7 años." },
+      { foto: "reloj5.jpg", nombre: "Casio A168W-1", desc: "Clásico unisex digital con luz Electroluminiscente. Caja cromada y correa de acero inoxidable, cronómetro, alarma y calendario. Resistente a salpicaduras." }
     ];
 
     const manillas = [
@@ -350,17 +344,7 @@
       { foto: "manilla2.jpg", nombre: "Manilla 2", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
       { foto: "manilla3.jpg", nombre: "Manilla 3", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
       { foto: "manilla4.jpg", nombre: "Manilla 4", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla5.jpg", nombre: "Manilla 5", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla6.jpg", nombre: "Manilla 6", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla7.jpg", nombre: "Manilla 7", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla8.jpg", nombre: "Manilla 8", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla9.jpg", nombre: "Manilla 9", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla10.jpg", nombre: "Manilla 10", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla11.jpg", nombre: "Manilla 11", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla12.jpg", nombre: "Manilla 12", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla13.jpg", nombre: "Manilla 13", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla14.jpg", nombre: "Manilla 14", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." },
-      { foto: "manilla15.jpg", nombre: "Manilla 15", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." }
+      { foto: "manilla5.jpg", nombre: "Manilla 5", desc: "Consulta materiales, medidas y colores disponibles por WhatsApp." }
     ];
 
     function crearTarjeta(item, esReloj) {
@@ -383,24 +367,21 @@
 
     function cargarSeccion(lista, contenedorId, esReloj) {
       const contenedor = document.getElementById(contenedorId);
-      let mostrados = 0;
-
-      lista.forEach(item => {
-        const imgPrueba = new Image();
-        imgPrueba.onload = () => {
-          contenedor.insertAdjacentHTML("beforeend", crearTarjeta(item, esReloj));
-          mostrados++;
-          if (aviso) aviso.style.display = "none";
-        };
-        imgPrueba.src = item.foto;
-      });
-
       const aviso = document.createElement("div");
       aviso.className = "aviso-vacio";
       aviso.innerHTML = esReloj
         ? "Muy pronto estaremos mostrando más relojes. Escríbenos por WhatsApp para ver el catálogo completo."
         : "Escríbenos por WhatsApp para ver las manillas y correas disponibles.";
       contenedor.parentNode.insertBefore(aviso, contenedor.nextSibling);
+
+      lista.forEach(item => {
+        const imgPrueba = new Image();
+        imgPrueba.onload = () => {
+          contenedor.insertAdjacentHTML("beforeend", crearTarjeta(item, esReloj));
+          aviso.style.display = "none";
+        };
+        imgPrueba.src = item.foto;
+      });
     }
 
     cargarSeccion(relojes, "lista-relojes", true);
